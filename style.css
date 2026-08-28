@@ -1,0 +1,400 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at top left, #ffd6e7, transparent 35%),
+        radial-gradient(circle at bottom right, #d9c2ff, transparent 35%),
+        linear-gradient(135deg, #ffedf5, #f5eaff);
+}
+
+/* Background */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 25px;
+    animation: floatUp 8s linear infinite;
+    opacity: 0.7;
+}
+
+.heart:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.heart:nth-child(2) {
+    left: 25%;
+    animation-delay: 2s;
+}
+
+.heart:nth-child(3) {
+    left: 45%;
+    animation-delay: 4s;
+}
+
+.heart:nth-child(4) {
+    left: 65%;
+    animation-delay: 1s;
+}
+
+.heart:nth-child(5) {
+    left: 80%;
+    animation-delay: 3s;
+}
+
+.heart:nth-child(6) {
+    left: 90%;
+    animation-delay: 5s;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Container */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+/* Card */
+
+.card {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 45px 30px;
+    border-radius: 35px;
+
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    box-shadow:
+        0 25px 70px rgba(120, 70, 150, 0.22);
+
+    position: relative;
+    overflow: hidden;
+
+    animation: cardAppear 1s ease;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Decorative corners */
+
+.card::before,
+.card::after {
+    content: "✦";
+    position: absolute;
+    font-size: 80px;
+    color: #e9a0c2;
+    opacity: 0.2;
+}
+
+.card::before {
+    top: -25px;
+    left: 15px;
+}
+
+.card::after {
+    bottom: -25px;
+    right: 15px;
+}
+
+/* Text */
+
+.top-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.small-text {
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #9a6b91;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+h1 {
+    margin-top: 12px;
+    font-size: clamp(35px, 7vw, 65px);
+    line-height: 1.1;
+    color: #5b285f;
+    font-family: Georgia, serif;
+}
+
+h1 span {
+    display: block;
+    background: linear-gradient(90deg, #d63384, #8e44ad, #d63384);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: gradientMove 3s linear infinite;
+}
+
+@keyframes gradientMove {
+    to {
+        background-position: 200%;
+    }
+}
+
+h2 {
+    margin-top: 15px;
+    font-size: 27px;
+    color: #7b356f;
+}
+
+/* Rakhi */
+
+.rakhi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 28px auto;
+}
+
+.thread {
+    height: 4px;
+    width: 100px;
+    background: linear-gradient(90deg, transparent, #d63384);
+    border-radius: 20px;
+}
+
+.thread:last-child {
+    background: linear-gradient(90deg, #d63384, transparent);
+}
+
+.rakhi-design {
+    width: 85px;
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    font-size: 40px;
+
+    background:
+        radial-gradient(circle, #fff 15%, #ffb6d5 16% 35%, #d63384 36% 55%, #8e44ad 56%);
+
+    box-shadow:
+        0 0 0 8px rgba(214, 51, 132, 0.12),
+        0 0 35px rgba(214, 51, 132, 0.5);
+
+    animation: rakhiPulse 2s infinite;
+}
+
+@keyframes rakhiPulse {
+    0%, 100% {
+        transform: scale(1) rotate(0);
+    }
+
+    50% {
+        transform: scale(1.08) rotate(5deg);
+    }
+}
+
+/* Message */
+
+.message {
+    color: #603b5d;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Button */
+
+button {
+    margin-top: 28px;
+    padding: 15px 30px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: linear-gradient(135deg, #d63384, #8e44ad);
+    color: white;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 10px 25px rgba(142, 68, 173, 0.3);
+
+    transition: 0.3s;
+}
+
+.wish-btn {
+    display: inline-block;
+    padding: 14px 35px;
+    background: linear-gradient(135deg, #b45cff, #ff5c9d);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(180, 92, 255, 0.3);
+    transition: 0.3s;
+}
+
+.wish-btn:hover {
+    transform: scale(1.08);
+}
+
+
+
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 15px 35px rgba(142, 68, 173, 0.45);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* Surprise */
+
+.surprise {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+
+    border-radius: 25px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 214, 231, 0.8),
+        rgba(230, 210, 255, 0.8)
+    );
+
+    animation: surprise 0.8s ease;
+}
+
+.surprise.show {
+    display: block;
+}
+
+@keyframes surprise {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.surprise h3 {
+    color: #8e44ad;
+    margin-bottom: 12px;
+    font-size: 23px;
+}
+
+.surprise p {
+    color: #633b60;
+    line-height: 1.7;
+}
+
+.surprise strong {
+    display: block;
+    margin-top: 15px;
+    color: #d63384;
+    font-size: 18px;
+}
+
+.signature {
+    margin-top: 20px;
+    color: #75436e;
+    line-height: 1.7;
+}
+
+.signature span {
+    font-size: 22px;
+    font-weight: bold;
+    color: #8e44ad;
+}
+
+/* Footer */
+
+.footer {
+    margin-top: 30px;
+    color: #9a6b91;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+
+    .card {
+        padding: 35px 20px;
+        border-radius: 28px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+    .thread {
+        width: 55px;
+    }
+
+    .rakhi-design {
+        width: 70px;
+        height: 70px;
+        font-size: 30px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+}
